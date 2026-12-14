@@ -1,12 +1,12 @@
-#Project 06: Linux Firewall Configuration and Traffic Control Using UFW
+# Project 06: Linux Firewall Configuration and Traffic Control Using UFW
 
-###1. Project Overview
+### 1. Project Overview
 
 This project demonstrates the configuration, management, and testing of a Linux firewall using Uncomplicated Firewall (UFW) on Parrot OS.
 
 The practical exercises focused on controlling incoming network traffic, restricting access by source IP address, validating firewall rules, and investigating firewall logs.
 
-##2. Lab Environment
+### 2. Lab Environment
 
 Component| Details
 Firewall system| Parrot OS
@@ -17,7 +17,7 @@ Metasploitable2 IP| 192.168.56.102
 Network| 192.168.56.0/24
 Virtualization| Oracle VirtualBox
 
-##3. Firewall Configuration
+### 3. Firewall Configuration
 
 The firewall was configured with the following default policies:
 
@@ -34,7 +34,7 @@ Configured Rules
 |22| TCP| Allow| 192.168.56.0/24|
 |8080| TCP| Deny| 192.168.56.0/24|
 
-##4. Practical Tests
+### 4. Practical Tests
 
 Test 1: Allowed HTTP Traffic
 
@@ -56,7 +56,7 @@ The temporary rule was subsequently removed.
 
 Result: Source-based access control verified. Port 9090 is not part of the final firewall configuration.
 
-##5. Firewall Verification
+### 5. Firewall Verification
 
 Firewall behaviour was inspected using:
 
@@ -66,7 +66,7 @@ sudo ufw show raw
 
 Packet counters confirmed accepted traffic on port 80 and dropped traffic on port 8080.
 
-##6. Firewall Logging
+### 6. Firewall Logging
 
 UFW logging was initially configured at low level and temporarily increased to medium for testing.
 
@@ -80,7 +80,7 @@ The logs contained UFW audit entries showing source IP, destination IP, protocol
 
 Logging was restored to low after testing.
 
-##7. Final Security Configuration
+### 7. Final Security Configuration
 
 The final firewall configuration was verified:
 
@@ -93,7 +93,7 @@ The final firewall configuration was verified:
 - Temporary port 9090 test rule removed.
 - UFW logging enabled at low level.
 
-##8. Skills Demonstrated
+### 8. Skills Demonstrated
 
 - Linux firewall administration.
 - UFW rule configuration and management.
@@ -104,7 +104,7 @@ The final firewall configuration was verified:
 - Firewall log investigation.
 - Network connectivity testing.
 
-##9. Evidence and Project Files
+### 9. Evidence and Project Files
 
 - Screenshots and practical test evidence: "Screenshots" (./Screenshots/)
 - Network topology diagram: "Network_Topology.mmd" (./Network_Topology.mmd)
