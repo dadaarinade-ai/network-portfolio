@@ -1,0 +1,24 @@
+
+flowchart TB
+    A["Metasploitable2<br/>192.168.56.102"]
+    B["VirtualBox Host-Only Network<br/>192.168.56.0/24"]
+    C["Parrot OS<br/>192.168.56.103"]
+    D["UFW Firewall"]
+
+    A <--> B
+    B <--> D
+    D <--> C
+
+    D --> E["TCP 80 - ALLOW"]
+    D --> F["TCP 443 - ALLOW"]
+    D --> G["TCP 22 - ALLOW<br/>Host-only subnet"]
+    D --> H["TCP 8080 - DENY<br/>Host-only subnet"]
+    D --> I["TCP 9090 - Temporary IP restriction<br/>Test completed; rule removed"]
+
+    classDef allowed fill:#d1fae5,stroke:#059669,color:#064e3b
+    classDef denied fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef temporary fill:#fef3c7,stroke:#d97706,color:#78350f
+
+    class E,G,F allowed
+    class H denied
+    class I temporary
