@@ -37,29 +37,23 @@ Port| Protocol| Action| Source
 
 Test 1: Allowed HTTP Traffic
 
-A temporary Python HTTP server was started on port 80.
-
-Metasploitable2 successfully accessed the service on Parrot OS.
+A temporary Python HTTP server was started on port 80. Metasploitable2 successfully accessed the service on Parrot OS.
 
 Result: Successful connection.
 
 Test 2: Blocked Traffic
 
-A temporary Python HTTP server was started on port 8080.
-
-The connection attempt from Metasploitable2 failed because the firewall denied traffic from the host-only network on that port.
+A temporary Python HTTP server was started on port 8080. The connection attempt from Metasploitable2 failed because the firewall denied traffic from the host-only network on that port.
 
 Result: Connection blocked.
 
 Test 3: Source IP Restriction
 
-A temporary rule allowed TCP port 9090 only from "192.168.56.102".
-
-Metasploitable2 successfully connected to the HTTP server.
+A temporary rule allowed TCP port 9090 only from 192.168.56.102. Metasploitable2 successfully connected to the HTTP server.
 
 The temporary rule was subsequently removed.
 
-Result: Source-based access control verified.
+Result: Source-based access control verified. Port 9090 is not part of the final firewall configuration.
 
 5. Firewall Verification
 
@@ -109,10 +103,11 @@ The final firewall configuration was verified:
 - Firewall log investigation.
 - Network connectivity testing.
 
-9. Evidence
+9. Evidence and Project Files
 
-Screenshots and practical test evidence are available in the "Evidence/Screenshots/" directory.
+- Screenshots and practical test evidence: "Screenshots" (./Screenshots/)
+- Network topology diagram: "Network_Topology.mmd" (./Network_Topology.mmd)
 
----
+Project Status
 
-Project Status: Practical implementation and testing completed. Documentation and portfolio review pending.
+Practical implementation, testing, and documentation completed. Evidence is available in the repository. Final portfolio review remains.
