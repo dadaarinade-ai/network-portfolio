@@ -2,23 +2,24 @@
 flowchart TB
     A["Metasploitable2<br/>192.168.56.102"]
     B["VirtualBox Host-Only Network<br/>192.168.56.0/24"]
-    C["Parrot OS<br/>192.168.56.103"]
-    D["UFW Firewall"]
+
+    subgraph P["Parrot OS — 192.168.56.103"]
+        C["UFW Firewall"]
+        C --> D["TCP 80 — ALLOW"]
+        C --> E["TCP 443 — ALLOW"]
+        C --> F["TCP 22 — ALLOW<br/>Host-only subnet"]
+        C --> G["TCP 8080 — DENY<br/>Host-only subnet"]
+        C --> H["TCP 9090 — Temporary test<br/>Rule removed"]
+    end
 
     A <--> B
-    B <--> D
-    D <--> C
-
-    D --> E["TCP 80 - ALLOW"]
-    D --> F["TCP 443 - ALLOW"]
-    D --> G["TCP 22 - ALLOW<br/>Host-only subnet"]
-    D --> H["TCP 8080 - DENY<br/>Host-only subnet"]
-    D --> I["TCP 9090 - Temporary IP restriction<br/>Test completed; rule removed"]
+    B <--> P
 
     classDef allowed fill:#d1fae5,stroke:#059669,color:#064e3b
     classDef denied fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
     classDef temporary fill:#fef3c7,stroke:#d97706,color:#78350f
 
-    class E,G,F allowed
-    class H denied
-    class I temporary
+    class D,E,F allowed
+    class G denied
+    class H temporary
+
